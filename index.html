@@ -1344,7 +1344,7 @@ async function iniciarCarregamento() {
   // CONFIG (textos institucionais) e TERRITORIO (municípios de RO).
   // As demais abas (ACESSO, FORMACAO, AMAZONIA, INDICE) têm estrutura complexa
   // na planilha e usam os dados embutidos, que são a fonte confiável.
-  const ABAS_AO_VIVO = ['CONFIG']; // TERRITORIO usa dados embutidos — estrutura complexa no Sheets
+  const ABAS_AO_VIVO = []; // Tudo embutido no HTML — data e indicadores fixos em Novembro/2026 (planilha publicada é só leitura e estava com data antiga)
   try {
     const resultados = await Promise.allSettled(
       ABAS_AO_VIVO.map(k => fetchCSV(CSV_URLS[k], k))
@@ -1402,7 +1402,7 @@ function popularConfig() {
   setText('hdrInst', cfg.programa || 'UNIR — DHJUS');
   setText('hdrAutora', cfg.autora || 'Profa. Dra. Aparecida Luzia Alzira Zuin');
   setText('statusCiclo', cfg.ciclo_atual || '2025/2026');
-  setText('statusUpdate', cfg.ultima_atualizacao || 'Setembro/2026');
+  setText('statusUpdate', cfg.ultima_atualizacao || 'Novembro/2026');
   setText('periodoFormacao', 'Período atual: ' + (cfg.periodo_curso_atual || '23/02/2026 – 30/04/2026'));
 }
 
