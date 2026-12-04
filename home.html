@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DH+ Justiça e Paz — Bloco Página Inicial</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Sora', sans-serif; background: transparent; }
+
+.dhj-bloco {
+  background: linear-gradient(150deg, #1B5E20 0%, #2E7D32 60%, #1a4a3a 100%);
+  border-radius: 16px;
+  padding: 32px 32px 28px;
+  position: relative;
+  overflow: hidden;
+  max-width: 100%;
+  margin: 0;
+}
+.dhj-bloco::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 260px; height: 260px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+  pointer-events: none;
+}
+.dhj-bloco::after {
+  content: '';
+  position: absolute;
+  bottom: -50px; left: 25%;
+  width: 160px; height: 160px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.03);
+  pointer-events: none;
+}
+
+/* Cabeçalho */
+.dhj-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 1;
+}
+.dhj-brand { display: flex; align-items: center; gap: 14px; }
+.dhj-icon {
+  width: 46px; height: 46px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.2);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.dhj-nome {
+  font-size: 24px; font-weight: 700;
+  color: #fff; letter-spacing: -0.3px; line-height: 1;
+}
+.dhj-nome span { color: #A5D6A7; }
+.dhj-subtitulo {
+  font-size: 12px;
+  color: rgba(255,255,255,0.80);
+  margin-top: 5px;
+  font-weight: 300;
+  max-width: 360px;
+  line-height: 1.5;
+}
+.dhj-badge {
+  background: #A5D6A7;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 16px;
+  font-size: 12px; font-weight: 700;
+  color: #1B5E20;
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+  align-self: flex-start;
+}
+
+/* KPIs — fundo branco */
+.dhj-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 1;
+}
+.dhj-kpi {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px 20px 18px;
+  position: relative;
+  overflow: hidden;
+  transition: transform .2s, box-shadow .2s;
+}
+.dhj-kpi:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+}
+/* Barra colorida no topo */
+.dhj-kpi::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; bottom: 0;
+  width: 4px;
+  border-radius: 12px 0 0 12px;
+}
+.dhj-kpi.verde::before   { background: #2E7D32; }
+.dhj-kpi.amarelo::before { background: #F9A825; }
+.dhj-kpi.azul::before    { background: #1565C0; }
+.dhj-kpi.marrom::before  { background: #4E342E; }
+
+.dhj-kpi-label {
+  font-size: 10px; font-weight: 600;
+  color: #90A4AE;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 10px;
+}
+.dhj-kpi-valor {
+  font-size: 36px; font-weight: 700; line-height: 1;
+}
+.dhj-kpi.verde   .dhj-kpi-valor { color: #1B5E20; }
+.dhj-kpi.amarelo .dhj-kpi-valor { color: #7B5800; }
+.dhj-kpi.azul    .dhj-kpi-valor { color: #0D47A1; }
+.dhj-kpi.marrom  .dhj-kpi-valor { color: #3E2723; }
+
+.dhj-kpi-unit {
+  font-size: 11px; color: #90A4AE;
+  margin-top: 5px; font-weight: 400; line-height: 1.4;
+}
+.dhj-kpi-trend {
+  font-size: 10px; margin-top: 8px;
+  font-weight: 600;
+}
+.dhj-kpi.verde   .dhj-kpi-trend { color: #2E7D32; }
+.dhj-kpi.amarelo .dhj-kpi-trend { color: #E65100; }
+.dhj-kpi.azul    .dhj-kpi-trend { color: #1565C0; }
+.dhj-kpi.marrom  .dhj-kpi-trend { color: #4E342E; }
+
+/* Rodapé */
+.dhj-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+.dhj-fonte {
+  font-size: 10px;
+  color: rgba(255,255,255,0.50);
+  font-weight: 300;
+  line-height: 1.7;
+}
+.dhj-fonte strong { color: rgba(255,255,255,0.75); font-weight: 500; }
+
+.dhj-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  color: #1B5E20;
+  font-family: 'Sora', sans-serif;
+  font-size: 13px; font-weight: 600;
+  padding: 11px 22px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background .2s, transform .15s, box-shadow .2s;
+  white-space: nowrap;
+}
+.dhj-btn:hover {
+  background: #E8F5E9;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+.dhj-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+/* Responsivo */
+@media (max-width: 680px) {
+  .dhj-bloco  { padding: 24px 18px 20px; }
+  .dhj-kpis   { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .dhj-kpi-valor { font-size: 28px; }
+  .dhj-nome   { font-size: 20px; }
+  .dhj-header { flex-direction: column; }
+}
+@media (max-width: 420px) {
+  .dhj-kpis   { grid-template-columns: 1fr 1fr; }
+  .dhj-footer { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<div class="dhj-bloco">
+
+  <!-- Cabeçalho -->
+  <div class="dhj-header">
+    <div class="dhj-brand">
+      <div class="dhj-icon">
+        <svg viewBox="0 0 24 24" fill="none" width="24" height="24">
+          <circle cx="12" cy="12" r="10" fill="rgba(255,255,255,0.1)"/>
+          <path d="M7 8h10M7 12h6M7 16h8" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="18" cy="17" r="4" fill="rgba(165,214,167,0.9)"/>
+          <path d="M16.5 17l1.1 1.1 2-2.5" stroke="#1B5E20" stroke-width="1.3"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="dhj-nome">DH<span>+</span> Justiça e Paz</div>
+        <div class="dhj-subtitulo" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:420px">Direitos Humanos, Sistema de Justiça e Redução das Desigualdades</div>
+      </div>
+    </div>
+    <div class="dhj-badge">✓ Meta 6 PNE Atingida · 2025</div>
+  </div>
+
+  <!-- 3 KPIs em branco -->
+  <div class="dhj-kpis">
+
+    <div class="dhj-kpi verde">
+      <div class="dhj-kpi-label">% TI Brasil 2025</div>
+      <div class="dhj-kpi-valor">25,8%</div>
+      <div class="dhj-kpi-unit">Meta 6 do PNE 2014 atingida<br>Censo Escolar 2025 — MEC</div>
+      <div class="dhj-kpi-trend">↑ +7,6pp desde 2022</div>
+    </div>
+
+    <div class="dhj-kpi amarelo">
+      <div class="dhj-kpi-label">% TI Rondônia 2025</div>
+      <div class="dhj-kpi-valor">6,4%</div>
+      <div class="dhj-kpi-unit">Último lugar entre as 27 UFs<br>19,4pp abaixo do Brasil</div>
+      <div class="dhj-kpi-trend">⚠ No ritmo atual, levaria 42 anos para alcançar os 25,8% do Brasil</div>
+    </div>
+
+    <div class="dhj-kpi azul">
+      <div class="dhj-kpi-label">Nova meta PNE 2026–2036</div>
+      <div class="dhj-kpi-valor">35%</div>
+      <div class="dhj-kpi-unit">matrículas em TI em 5 anos<br>Lei 15.388/2026 · 50% em 2036</div>
+      <div class="dhj-kpi-trend">→ RO precisa multiplicar por 5,5</div>
+    </div>
+
+    <div class="dhj-kpi marrom">
+      <div class="dhj-kpi-label">Estados Amazônicos</div>
+      <div class="dhj-kpi-valor">7</div>
+      <div class="dhj-kpi-unit">AC · AM · AP · PA<br>RO · RR · TO</div>
+      <div class="dhj-kpi-trend">↑ 386 municípios no ETI</div>
+    </div>
+
+  </div>
+
+  <!-- Rodapé -->
+  <div class="dhj-footer">
+    <div class="dhj-fonte">
+      <strong>Painel DH+ Justiça e Paz</strong> · Direitos Humanos, Sistema de Justiça e Redução das Desigualdades<br>
+      <strong>Profa. Dra. Aparecida Luzia Alzira Zuin</strong> · DHJUS/UNIR<br>
+      Financiamento: TJRO-EMERON · MPRO · DPRO · MPT 14ª Região RO/AC<br>
+      <span style="opacity:0.8">Última atualização: Novembro/2026 · Fonte: MEC/SEB — Censo Escolar/Inep</span>
+    </div>
+
+    <!-- ⚠️ EDITE: troque pela URL exata da sua página do painel -->
+    <a class="dhj-btn"
+       href="https://dracidinhazuin.com.br/dh-justica/"
+       target="_blank" rel="noopener">
+      Ver painel completo
+      <svg viewBox="0 0 14 14" fill="none">
+        <path d="M2 7h10M7 2l5 5-5 5" stroke="#1B5E20" stroke-width="1.6"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </div>
+
+</div>
+
+<script>
+/* Informa a altura deste bloco à página que o incorpora (iframe na página inicial do WordPress) */
+(function () {
+  function enviar() {
+    var alt = Math.ceil(document.body.scrollHeight);
+    if (window.parent !== window) window.parent.postMessage({ dhjHomeHeight: alt }, '*');
+  }
+  window.addEventListener('load', enviar);
+  window.addEventListener('resize', enviar);
+  if (window.ResizeObserver) new ResizeObserver(enviar).observe(document.body);
+  setTimeout(enviar, 800);
+})();
+</script>
+</body>
+</html>
